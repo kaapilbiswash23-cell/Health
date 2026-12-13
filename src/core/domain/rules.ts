@@ -259,16 +259,17 @@ export function getScheduledDosesForDate(
   );
 }
 
-// On-device urgent symptom detector (runs before any AI network request)
+// On-device urgent symptom detector (runs before any AI network request and offline)
 const URGENT_SYMPTOM_PATTERNS = [
-  /chest\s*(pain|pressure|tightness)/i,
-  /(can't|cannot|hard to|difficulty|trouble)\s*breath/i,
-  /shortness of breath/i,
+  /chest\s*(pain|pressure|tightness|discomfort|ache)/i,
+  /(can't|cannot|hard to|difficulty|trouble|struggling to)\s*breath/i,
+  /shortness of breath|breathing\s*(trouble|difficulty|problem)/i,
   /slurred speech|face droop|arm weakness|stroke/i,
-  /severe bleeding|won't stop bleeding|coughing up blood|vomiting blood/i,
+  /(heavy|severe|uncontrolled|won't stop)\s*bleeding|coughing up blood|vomiting blood/i,
   /anaphylaxis|throat swelling|tongue swelling/i,
-  /suicid|kill myself|self[- ]harm|overdose/i,
-  /unconscious|passed out|seizure/i,
+  /suicid|kill myself|self[- ]harm|hurt myself|end my life|overdose/i,
+  /unconscious|passed out|faint(ing|ed)?|seizure/i,
+  /(severe|unbearable|excruciating|extreme|crushing)\s*pain/i,
 ];
 
 export function detectUrgentSymptomText(input: string): boolean {

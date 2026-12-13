@@ -371,9 +371,9 @@ export function SymptomTracker() {
         </div>
       )}
 
-      <div className="grid lg:grid-cols-12 gap-6 items-start">
+      <div className="grid lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         {/* Left: Symptom Selector & Logger (6 cols) */}
-        <section className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+        <section className="lg:col-span-6 min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-5">
           <div className="flex items-baseline justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -496,7 +496,7 @@ export function SymptomTracker() {
                   }}
                   placeholder="Type your own symptom..."
                   aria-label="Type your own symptom"
-                  className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                  className="flex-1 min-w-0 min-h-[44px] px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                 />
                 <button
                   type="button"
@@ -637,8 +637,8 @@ export function SymptomTracker() {
                 ))}
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3">
-                <label className="block space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                     Start time
                   </span>
@@ -647,11 +647,11 @@ export function SymptomTracker() {
                     required
                     value={startedAtInput}
                     onChange={(e) => setStartedAtInput(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
                   />
                 </label>
 
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                     Possible trigger (optional)
                   </span>
@@ -660,7 +660,7 @@ export function SymptomTracker() {
                     value={triggersInput}
                     onChange={(e) => setTriggersInput(e.target.value)}
                     placeholder="e.g. Spicy meal, poor sleep"
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   />
                 </label>
               </div>
@@ -693,13 +693,13 @@ export function SymptomTracker() {
         </section>
 
         {/* Right: Symptom Severity Chart & Timeline History (6 cols) */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 min-w-0 space-y-6">
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-slate-500 dark:text-slate-400">
                 Informational pattern only — missing days appear as gaps
               </span>
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shrink-0">
                 {([14, 30] as const).map((days) => (
                   <button
                     key={days}
@@ -723,7 +723,7 @@ export function SymptomTracker() {
             />
           </div>
 
-          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Symptom History ({activeSymptoms.length})
@@ -733,7 +733,7 @@ export function SymptomTracker() {
                 value={historyFilter}
                 onChange={(e) => setHistoryFilter(e.target.value)}
                 placeholder="Filter history..."
-                className="min-h-[38px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
+                className="w-full sm:w-48 min-w-0 min-h-[38px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
               />
             </div>
 

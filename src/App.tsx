@@ -71,7 +71,7 @@ function MediCareShell() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
       {/* Desktop Sidebar (240px) */}
       <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:fixed lg:inset-y-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-6 justify-between no-print">
         <div className="space-y-6">
@@ -165,8 +165,8 @@ function MediCareShell() {
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 lg:pl-60 pb-20 lg:pb-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main className="flex-1 min-w-0 overflow-x-hidden lg:pl-60 pb-20 lg:pb-12">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8">
           {activeTab === "today" && (
             <TodayView
               onNavigateTab={handleNavigate}
@@ -215,7 +215,7 @@ function MediCareShell() {
 
       {/* Undo Toasts */}
       {toasts.length > 0 && (
-        <div className="fixed bottom-20 lg:bottom-6 right-4 z-40 space-y-2 max-w-sm w-full pointer-events-none">
+        <div className="fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto z-40 space-y-2 sm:max-w-sm sm:w-full pointer-events-none">
           {toasts.map((t) => (
             <div
               key={t.id}

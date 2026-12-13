@@ -73,7 +73,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
           </button>
         </div>
 
-        <div className="px-6 pt-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+        <div className="px-4 sm:px-6 pt-3 border-b border-slate-100 dark:border-slate-800 flex flex-nowrap overflow-x-auto gap-2">
           {(
             [
               ["profile", "Profile & Medical"],
@@ -86,7 +86,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
               key={id}
               type="button"
               onClick={() => setTab(id)}
-              className={`min-h-[40px] px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
+              className={`shrink-0 whitespace-nowrap min-h-[40px] px-3 py-2 text-xs font-medium border-b-2 transition-colors ${
                 tab === id
                   ? "border-teal-600 text-teal-700 dark:text-teal-400"
                   : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
@@ -97,7 +97,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
           {tab === "profile" && (
             <div className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-4">
@@ -117,7 +117,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                     className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   />
                 </label>
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Date of Birth</span>
                   <input
                     type="date"
@@ -129,7 +129,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                         return d;
                       });
                     }}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -322,27 +322,27 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
               {/* Emergency Contacts */}
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
                 <h3 className="text-sm font-semibold">Emergency Contacts</h3>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                   <input
                     type="text"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Name"
-                    className="flex-1 min-w-[110px] min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
+                    className="sm:col-span-4 min-w-0 min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
                   />
                   <input
                     type="text"
                     value={contactRel}
                     onChange={(e) => setContactRel(e.target.value)}
                     placeholder="Relation"
-                    className="w-28 min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
+                    className="sm:col-span-3 min-w-0 min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
                   />
                   <input
                     type="tel"
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
                     placeholder="Phone"
-                    className="w-36 min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
+                    className="sm:col-span-3 min-w-0 min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
                   />
                   <button
                     type="button"
@@ -368,7 +368,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                       setContactRel("");
                       setContactPhone("");
                     }}
-                    className="min-h-[40px] px-3 rounded-xl bg-teal-600 text-white text-xs font-medium"
+                    className="sm:col-span-2 min-h-[40px] px-3 rounded-xl bg-teal-600 text-white text-xs font-medium"
                   >
                     Add
                   </button>
@@ -619,7 +619,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                     value={backupPass}
                     onChange={(e) => setBackupPass(e.target.value)}
                     placeholder="Passphrase (min 6 characters)"
-                    className="flex-1 min-w-[200px] min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full sm:w-auto sm:flex-1 min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   />
                   <button
                     type="button"
@@ -661,7 +661,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                     value={restorePass}
                     onChange={(e) => setRestorePass(e.target.value)}
                     placeholder="Backup passphrase"
-                    className="flex-1 min-w-[200px] min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full sm:w-auto sm:flex-1 min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   />
                   <button
                     type="button"

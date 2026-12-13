@@ -436,13 +436,13 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="w-full lg:w-auto max-w-full overflow-x-auto flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           {subTabs.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => onChangeSubTab(t.id)}
-              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+              className={`shrink-0 min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                 subTab === t.id
                   ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -633,13 +633,13 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
           <div className="grid lg:grid-cols-12 gap-6 items-start">
             <form
               onSubmit={handleAddVital}
-              className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4"
+              className="lg:col-span-4 min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4"
             >
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Add Reading
               </h2>
               <div className="grid grid-cols-2 gap-3">
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                     {activeVitalType === "blood_pressure" ? "Systolic (mmHg)" : "Value"}
                   </span>
@@ -649,11 +649,11 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                     required
                     value={vitalV1}
                     onChange={(e) => setVitalV1(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                   />
                 </label>
                 {activeVitalType === "blood_pressure" && (
-                  <label className="block space-y-1">
+                  <label className="block space-y-1 min-w-0">
                     <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                       Diastolic (mmHg)
                     </span>
@@ -663,7 +663,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                       required
                       value={vitalV2}
                       onChange={(e) => setVitalV2(e.target.value)}
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                      className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                     />
                   </label>
                 )}
@@ -716,7 +716,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
               </div>
             </form>
 
-            <div className="lg:col-span-8 space-y-4">
+            <div className="lg:col-span-8 min-w-0 space-y-4">
               {targetEditOpen && (
                 <form
                   onSubmit={handleSaveTarget}
@@ -730,7 +730,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                       required
                       value={targetLow}
                       onChange={(e) => setTargetLow(e.target.value)}
-                      className="w-24 min-h-[40px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                      className="w-24 min-w-0 min-h-[40px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                     />
                   </label>
                   <label className="space-y-1">
@@ -741,10 +741,10 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                       required
                       value={targetHigh}
                       onChange={(e) => setTargetHigh(e.target.value)}
-                      className="w-24 min-h-[40px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                      className="w-24 min-w-0 min-h-[40px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                     />
                   </label>
-                  <label className="flex-1 min-w-[160px] space-y-1">
+                  <label className="w-full sm:w-auto sm:flex-1 min-w-0 space-y-1">
                     <span className="text-xs text-slate-600 dark:text-slate-400">
                       Set by (clinician / report)
                     </span>
@@ -753,7 +753,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                       value={targetSetBy}
                       onChange={(e) => setTargetSetBy(e.target.value)}
                       placeholder="e.g. Dr. Alvarez"
-                      className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                      className="w-full min-w-0 min-h-[40px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                     />
                   </label>
                   <button
@@ -788,14 +788,14 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                 targetLabel={activeTarget ? `${activeTarget.low}–${activeTarget.high}` : undefined}
               />
 
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead className="border-b border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
                     <tr>
-                      <th className="py-3 px-4 font-medium">Measured</th>
-                      <th className="py-3 px-4 font-medium">Value</th>
-                      <th className="py-3 px-4 font-medium">Context</th>
-                      <th className="py-3 px-4 font-medium text-right">Action</th>
+                      <th className="py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Measured</th>
+                      <th className="py-3 px-3 sm:px-4 font-medium whitespace-nowrap">Value</th>
+                      <th className="py-3 px-3 sm:px-4 font-medium">Context</th>
+                      <th className="py-3 px-3 sm:px-4 font-medium text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -810,16 +810,16 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                         const fmt = formatVitalValue(r, db.settings.unit_prefs);
                         return (
                           <tr key={r.id}>
-                            <td className="py-2.5 px-4 font-mono text-xs text-slate-600 dark:text-slate-400">
+                            <td className="py-2.5 px-3 sm:px-4 font-mono text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
                               {formatDateTime(r.measured_at)}
                             </td>
-                            <td className="py-2.5 px-4 font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
+                            <td className="py-2.5 px-3 sm:px-4 font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                               {fmt.display}{" "}
                               <span className="text-xs font-normal text-slate-500">
                                 {fmt.unit}
                               </span>
                             </td>
-                            <td className="py-2.5 px-4 text-xs text-slate-600 dark:text-slate-400">
+                            <td className="py-2.5 px-3 sm:px-4 text-xs text-slate-600 dark:text-slate-400">
                               {r.context || "—"}
                             </td>
                             <td className="py-2.5 px-4 text-right">
@@ -862,9 +862,9 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
 
       {/* SLEEP · WATER · FITNESS */}
       {subTab === "wellness" && (
-        <div className="grid md:grid-cols-3 gap-6 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-start">
           {/* Sleep */}
-          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <section className="min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Sleep (across midnight)
             </h2>
@@ -896,22 +896,22 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
               }}
               className="space-y-3"
             >
-              <label className="block space-y-1">
+              <label className="block space-y-1 min-w-0">
                 <span className="text-xs text-slate-600 dark:text-slate-400">Start</span>
                 <input
                   type="datetime-local"
                   value={sleepStartDt}
                   onChange={(e) => setSleepStartDt(e.target.value)}
-                  className="w-full min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+                  className="w-full min-w-0 min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
                 />
               </label>
-              <label className="block space-y-1">
+              <label className="block space-y-1 min-w-0">
                 <span className="text-xs text-slate-600 dark:text-slate-400">Wake</span>
                 <input
                   type="datetime-local"
                   value={sleepEndDt}
                   onChange={(e) => setSleepEndDt(e.target.value)}
-                  className="w-full min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+                  className="w-full min-w-0 min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
                 />
               </label>
               <label className="block space-y-1">
@@ -1018,7 +1018,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
           </section>
 
           {/* Fitness */}
-          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <section className="min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Activity & Fitness
             </h2>
@@ -1055,7 +1055,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                 <select
                   value={actKind}
                   onChange={(e) => setActKind(e.target.value as ActivityLog["kind"])}
-                  className="min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs capitalize"
+                  className="w-full min-w-0 min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs capitalize"
                 >
                   {["walk", "run", "cycle", "strength", "yoga", "swim", "other"].map(
                     (k) => (
@@ -1070,7 +1070,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                   onChange={(e) =>
                     setActEffort(e.target.value as ActivityLog["effort"])
                   }
-                  className="min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs capitalize"
+                  className="w-full min-w-0 min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs capitalize"
                 >
                   <option value="light">Light</option>
                   <option value="moderate">Moderate</option>
@@ -1084,14 +1084,14 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                   value={actDuration}
                   onChange={(e) => setActDuration(e.target.value)}
                   placeholder="Min"
-                  className="min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+                  className="w-full min-w-0 min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
                 />
                 <input
                   type="number"
                   value={actSteps}
                   onChange={(e) => setActSteps(e.target.value)}
                   placeholder="Steps"
-                  className="min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+                  className="w-full min-w-0 min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
                 />
                 <input
                   type="number"
@@ -1099,7 +1099,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                   value={actDist}
                   onChange={(e) => setActDist(e.target.value)}
                   placeholder="km"
-                  className="min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+                  className="w-full min-w-0 min-h-[40px] px-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
                 />
               </div>
               <button
@@ -1192,7 +1192,7 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-w-lg w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div className="max-w-lg w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 {editingMedId ? "Edit Medication" : "Add Medication"}
@@ -1206,8 +1206,8 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
               </button>
             </div>
             <form onSubmit={handleSaveMed} className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-3">
-                <label className="block space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Name</span>
                   <input
                     type="text"
@@ -1215,27 +1215,27 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                     value={medName}
                     onChange={(e) => setMedName(e.target.value)}
                     placeholder="e.g. Lisinopril"
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   />
                 </label>
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Strength</span>
                   <input
                     type="text"
                     value={medStrength}
                     onChange={(e) => setMedStrength(e.target.value)}
                     placeholder="e.g. 10 mg"
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   />
                 </label>
               </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <label className="block space-y-1">
+              <div className="grid grid-cols-2 gap-3">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Form</span>
                   <select
                     value={medForm}
                     onChange={(e) => setMedForm(e.target.value as Medication["form"])}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   >
                     {["tablet", "capsule", "liquid", "inhaler", "injection", "other"].map(
                       (f) => (
@@ -1246,13 +1246,13 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                     )}
                   </select>
                 </label>
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Stock count (optional)</span>
                   <input
                     type="number"
                     value={medStock}
                     onChange={(e) => setMedStock(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                   />
                 </label>
               </div>
@@ -1263,42 +1263,42 @@ export function TrackView({ subTab, onChangeSubTab }: TrackViewProps) {
                   value={medInstructions}
                   onChange={(e) => setMedInstructions(e.target.value)}
                   placeholder="e.g. Take 1 tablet every morning with water"
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                  className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                 />
               </label>
 
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 grid sm:grid-cols-3 gap-3">
-                <label className="block space-y-1">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Schedule</span>
                   <select
                     value={schedRule}
                     onChange={(e) =>
                       setSchedRule(e.target.value as "daily" | "weekdays" | "as_needed")
                     }
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   >
                     <option value="daily">Daily</option>
                     <option value="weekdays">Weekdays</option>
                     <option value="as_needed">As needed</option>
                   </select>
                 </label>
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Time</span>
                   <input
                     type="time"
                     disabled={schedRule === "as_needed"}
                     value={schedTime}
                     onChange={(e) => setSchedTime(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono disabled:opacity-40"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono disabled:opacity-40"
                   />
                 </label>
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Dose amount</span>
                   <input
                     type="text"
                     value={schedDoseAmt}
                     onChange={(e) => setSchedDoseAmt(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   />
                 </label>
               </div>

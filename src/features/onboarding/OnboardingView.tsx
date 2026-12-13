@@ -157,7 +157,7 @@ export function OnboardingView() {
                       value={restorePassphrase}
                       onChange={(e) => setRestorePassphrase(e.target.value)}
                       placeholder="Backup passphrase"
-                      className="flex-1 min-w-[200px] min-h-[44px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+                      className="w-full sm:w-auto sm:flex-1 min-w-0 min-h-[44px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
                     />
                     <button
                       type="submit"
@@ -200,7 +200,7 @@ export function OnboardingView() {
                   />
                 </label>
 
-                <label className="block space-y-1.5">
+                <label className="block space-y-1.5 min-w-0">
                   <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                     Date of birth
                   </span>
@@ -208,7 +208,7 @@ export function OnboardingView() {
                     type="date"
                     value={birthDate}
                     onChange={(e) => setBirthDate(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
+                    className="w-full min-w-0 min-h-[44px] px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100"
                   />
                 </label>
 

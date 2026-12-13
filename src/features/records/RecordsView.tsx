@@ -197,7 +197,7 @@ export function RecordsView() {
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="w-full sm:w-auto max-w-full overflow-x-auto flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           {(
             [
               ["documents", "Documents"],
@@ -209,7 +209,7 @@ export function RecordsView() {
               key={id}
               type="button"
               onClick={() => setActiveSub(id)}
-              className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 activeSub === id
                   ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-sm"
                   : "text-slate-600 dark:text-slate-400"
@@ -288,14 +288,14 @@ export function RecordsView() {
       {/* DOCUMENTS & ENCRYPTED ATTACHMENTS */}
       {activeSub === "documents" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Medical Records & Encrypted Files
             </h2>
             <button
               type="button"
               onClick={() => setRecOpen(true)}
-              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-medium"
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-medium shrink-0"
             >
               <Plus className="w-4 h-4" />
               Add Document / Scan
@@ -395,7 +395,7 @@ export function RecordsView() {
       {/* LAB RESULTS */}
       {activeSub === "labs" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Lab Results
@@ -407,7 +407,7 @@ export function RecordsView() {
             <button
               type="button"
               onClick={() => setLabOpen(true)}
-              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-medium"
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-medium shrink-0"
             >
               <Plus className="w-4 h-4" />
               Add Lab Result
@@ -495,23 +495,23 @@ export function RecordsView() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <label className="block space-y-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="block space-y-1 min-w-0">
                 <span className="text-xs font-medium">From</span>
                 <input
                   type="date"
                   value={pdfStart}
                   onChange={(e) => setPdfStart(e.target.value)}
-                  className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+                  className="w-full min-w-0 min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
                 />
               </label>
-              <label className="block space-y-1">
+              <label className="block space-y-1 min-w-0">
                 <span className="text-xs font-medium">To</span>
                 <input
                   type="date"
                   value={pdfEnd}
                   onChange={(e) => setPdfEnd(e.target.value)}
-                  className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+                  className="w-full min-w-0 min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
                 />
               </label>
             </div>
@@ -650,7 +650,7 @@ export function RecordsView() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-w-md w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div className="max-w-md w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Add Medical Record</h2>
               <button
@@ -670,18 +670,18 @@ export function RecordsView() {
                   value={recTitle}
                   onChange={(e) => setRecTitle(e.target.value)}
                   placeholder="e.g. Annual Blood Panel"
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                  className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                 />
               </label>
-              <div className="grid grid-cols-2 gap-3">
-                <label className="block space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Type</span>
                   <select
                     value={recType}
                     onChange={(e) =>
                       setRecType(e.target.value as MedicalRecord["type"])
                     }
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                   >
                     <option value="lab_report">Lab Report</option>
                     <option value="imaging">Imaging / Scan</option>
@@ -690,13 +690,13 @@ export function RecordsView() {
                     <option value="note">Clinical Note</option>
                   </select>
                 </label>
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Date</span>
                   <input
                     type="date"
                     value={recDate}
                     onChange={(e) => setRecDate(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                   />
                 </label>
               </div>
@@ -738,7 +738,7 @@ export function RecordsView() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-w-md w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div className="max-w-md w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Add Lab Result</h2>
               <button
@@ -758,11 +758,11 @@ export function RecordsView() {
                   value={labTest}
                   onChange={(e) => setLabTest(e.target.value)}
                   placeholder="e.g. HbA1c"
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                  className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
                 />
               </label>
               <div className="grid grid-cols-2 gap-3">
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Value</span>
                   <input
                     type="text"
@@ -770,17 +770,17 @@ export function RecordsView() {
                     value={labVal}
                     onChange={(e) => setLabVal(e.target.value)}
                     placeholder="5.4"
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                   />
                 </label>
-                <label className="block space-y-1">
+                <label className="block space-y-1 min-w-0">
                   <span className="text-xs font-medium">Unit</span>
                   <input
                     type="text"
                     value={labUnit}
                     onChange={(e) => setLabUnit(e.target.value)}
                     placeholder="%"
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                    className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                   />
                 </label>
               </div>
@@ -791,7 +791,7 @@ export function RecordsView() {
                   value={labRef}
                   onChange={(e) => setLabRef(e.target.value)}
                   placeholder="4.0 - 5.6 %"
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                  className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                 />
               </label>
               <label className="block space-y-1">
@@ -800,7 +800,7 @@ export function RecordsView() {
                   type="date"
                   value={labDate}
                   onChange={(e) => setLabDate(e.target.value)}
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                  className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                 />
               </label>
               <button

@@ -123,7 +123,7 @@ export function LineTrendChart({
 
       <svg
         viewBox={`0 0 ${w} ${h}`}
-        className="w-full h-auto overflow-visible"
+        className="w-full h-auto overflow-hidden"
         role="img"
         aria-label={`${title} trend chart`}
       >
@@ -312,7 +312,7 @@ export function BarTrendChart({
 
       <svg
         viewBox={`0 0 ${w} ${h}`}
-        className="w-full h-auto overflow-visible"
+        className="w-full h-auto overflow-hidden"
         role="img"
         aria-label={`${title} bar chart`}
       >

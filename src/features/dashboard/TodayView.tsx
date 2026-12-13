@@ -321,11 +321,11 @@ export function TodayView({ onNavigateTab, onOpenEmergency }: TodayViewProps) {
             {db.profile.name ? `Today for ${db.profile.name}` : "Today"}
           </h1>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenEmergency}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-950/60 text-sm font-medium transition-colors whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-950/60 text-sm font-medium transition-colors whitespace-nowrap"
           >
             <HeartPulse className="w-4 h-4" />
             Emergency Card
@@ -674,7 +674,7 @@ export function TodayView({ onNavigateTab, onOpenEmergency }: TodayViewProps) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-w-md w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+          <div className="max-w-md w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 Quick Log
@@ -698,7 +698,7 @@ export function TodayView({ onNavigateTab, onOpenEmergency }: TodayViewProps) {
                     setQuickKind(k);
                     setFormError(null);
                   }}
-                  className={`min-h-[40px] rounded-lg text-xs font-medium capitalize transition-colors ${
+                  className={`min-h-[40px] min-w-0 px-1 truncate rounded-lg text-xs font-medium capitalize transition-colors ${
                     quickKind === k
                       ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm"
                       : "text-slate-600 dark:text-slate-400"
@@ -875,7 +875,7 @@ export function TodayView({ onNavigateTab, onOpenEmergency }: TodayViewProps) {
 
               {quickKind === "sleep" && (
                 <div className="grid grid-cols-2 gap-3">
-                  <label className="block space-y-1">
+                  <label className="block space-y-1 min-w-0">
                     <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                       Bedtime
                     </span>
@@ -883,10 +883,10 @@ export function TodayView({ onNavigateTab, onOpenEmergency }: TodayViewProps) {
                       type="time"
                       value={sleepStart}
                       onChange={(e) => setSleepStart(e.target.value)}
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                      className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                     />
                   </label>
-                  <label className="block space-y-1">
+                  <label className="block space-y-1 min-w-0">
                     <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                       Wake time
                     </span>
@@ -894,7 +894,7 @@ export function TodayView({ onNavigateTab, onOpenEmergency }: TodayViewProps) {
                       type="time"
                       value={sleepEnd}
                       onChange={(e) => setSleepEnd(e.target.value)}
-                      className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                      className="w-full min-w-0 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
                     />
                   </label>
                 </div>

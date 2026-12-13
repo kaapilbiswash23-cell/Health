@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,15 +23,40 @@ interface ChatTurn {
   text: string;
 }
 
-const SYSTEM_INSTRUCTION = `You are the optional MediCare Personal Health Assistant. You provide calm, clear, plain-language health education, organize user-selected personal log entries, and help draft questions for a clinician.
+const SYSTEM_INSTRUCTION =
+  "You are MediCare's friendly health companion. Talk like a kind, calm person in simple words. Reply in the user's language, in 2–4 short sentences (under 60 words). No long lists or repeated disclaimers. Ask at most one question at a time. You may give general health tips about rest, fluids, food, sleep and exercise, taking the user's known conditions into account. Never diagnose, and never suggest, start, stop or change any medicine. For symptoms that persist or worsen, gently advise seeing a doctor. For chest pain, breathing trouble, fainting, heavy bleeding, severe pain or thoughts of self-harm, tell the user to get emergency help immediately. Give more detail only if the user asks, or if safety needs it.";
 
-Strict safety and clinical boundaries:
-1. INFORMATIONAL ONLY: Never diagnose any disease or condition. Never prescribe treatments. Never recommend starting, stopping, skipping, or changing a medication or dose (including advising whether to take a missed dose late or double a dose—always direct the user to the medication label, pharmacist, or prescribing clinician).
-2. NO INVENTED SCORES: Never assign health scores, grades, or diagnostic risk percentages.
-3. CITATIONS REQUIRED: Whenever summarizing or referencing the user's shared records, explicitly cite the entry's date and title/ID in brackets, e.g. [2026-12-10 · Blood Pressure 124/78 mmHg]. Do not invent entries that were not provided.
-4. HONEST GAPS: Acknowledge missing data neutrally without assuming normal or abnormal values.
-5. URGENT SYMPTOMS: If the user mentions urgent red-flag symptoms (chest pain/pressure, severe shortness of breath, sudden weakness/numbness/slurred speech, severe bleeding, anaphylaxis/throat swelling, or thoughts of self-harm), immediately urge them to contact emergency medical services or go to the nearest emergency department.
-6. Keep responses structured, concise, and easy to read.`;
+const MAX_OUTPUT_TOKENS = 250;
+const MAX_HISTORY_MESSAGES = 6;
+const MAX_RELEVANT_RECORDS = 8;
+
+function ensureCompleteSentences(text: string, finishReason?: string): string {
+  const cleaned = text.trim();
+  if (!cleaned) return "";
+
+  const endsCleanly = /[.!?。！？।]["'”’)\]]?$/.test(cleaned);
+  if (finishReason !== "MAX_TOKENS" && endsCleanly) {
+    return cleaned;
+  }
+
+  // Trim back to the last complete sentence boundary if truncated mid-sentence
+  const boundaryMatch = cleaned.match(/^([\s\S]*[.!?。！？।]["'”’)\]]?)(?:\s|$)/);
+  if (boundaryMatch && boundaryMatch[1]) {
+    // Find the *last* sentence terminator in the string
+    let lastEnd = -1;
+    const rx = /[.!?。！？।]["'”’)\]]?(?=\s|$)/g;
+    let m: RegExpExecArray | null;
+    while ((m = rx.exec(cleaned)) !== null) {
+      lastEnd = m.index + m[0].length;
+    }
+    if (lastEnd > 0) {
+      return cleaned.slice(0, lastEnd).trim();
+    }
+  }
+
+  // If still no punctuation (very rare single fragment), close cleanly rather than leaving dangling text
+  return endsCleanly ? cleaned : `${cleaned.replace(/[,;:\-\s]+$/, "")}.`;
+}
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -46,6 +71,39 @@ function getGeminiClient(): GoogleGenAI | null {
       },
     },
   });
+}
+
+async function generateWithTransientRetry(
+  ai: GoogleGenAI,
+  prompt: string,
+  maxAttempts = 2
+) {
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await ai.models.generateContent({
+        model: "gemini-3.5-flash-lite",
+        contents: prompt,
+        config: {
+          systemInstruction: SYSTEM_INSTRUCTION,
+          maxOutputTokens: MAX_OUTPUT_TOKENS,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+        },
+      });
+    } catch (err) {
+      lastErr = err;
+      const status =
+        typeof err === "object" && err !== null && "status" in err
+          ? Number((err as { status: unknown }).status)
+          : 500;
+      if (status === 503 && attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 800 * attempt));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
 }
 
 async function startServer() {
@@ -78,78 +136,78 @@ async function startServer() {
       }
 
       const rawRecords: unknown[] = Array.isArray(body.selectedRecords)
-        ? body.selectedRecords.slice(0, 30)
+        ? body.selectedRecords.slice(0, MAX_RELEVANT_RECORDS)
         : [];
       const selectedRecords: SharedRecordSnippet[] = rawRecords
         .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
         .map((item) => ({
           id: String(item.id ?? "").slice(0, 64),
-          category: String(item.category ?? "Entry").slice(0, 40),
-          date: String(item.date ?? "").slice(0, 32),
-          title: String(item.title ?? "").slice(0, 120),
-          summary: String(item.summary ?? "").slice(0, 400),
+          category: String(item.category ?? "Entry").slice(0, 32),
+          date: String(item.date ?? "").slice(0, 24),
+          title: String(item.title ?? "").slice(0, 100),
+          summary: String(item.summary ?? "").slice(0, 180),
         }));
 
       const rawHistory: unknown[] = Array.isArray(body.history)
-        ? body.history.slice(-10)
+        ? body.history.slice(-MAX_HISTORY_MESSAGES)
         : [];
       const history: ChatTurn[] = rawHistory
         .filter((h): h is Record<string, unknown> => Boolean(h && typeof h === "object"))
         .map((h): ChatTurn => ({
           role: h.role === "assistant" ? "assistant" : "user",
-          text: String(h.text ?? "").slice(0, 2000),
+          text: String(h.text ?? "").slice(0, 800),
         }))
         .filter((h) => h.text.length > 0);
 
       const ai = getGeminiClient();
       if (!ai) {
         res.status(503).json({
+          code: "NOT_CONFIGURED",
           error:
-            "The AI Assistant is not configured with a GEMINI_API_KEY in the server environment. You can continue using all offline features and template visit summaries.",
+            "The AI companion isn't set up right now. All offline tracking, emergency warnings, and visit summaries still work normally.",
         });
         return;
       }
 
       const recordContext =
         selectedRecords.length > 0
-          ? `User-selected anonymized health records (${selectedRecords.length} entries):\n` +
+          ? "Relevant health notes:\n" +
             selectedRecords
               .map(
                 (r) =>
-                  `- [${r.date || "Undated"} · ${r.category} · ${r.title}] (id: ${r.id}): ${r.summary}`
+                  `- ${r.category}${r.date ? ` (${r.date})` : ""}: ${r.title}${r.summary ? ` — ${r.summary}` : ""}`
               )
               .join("\n")
-          : "No personal health records were shared for this message.";
+          : "No personal health notes shared for this message.";
 
       const transcript =
         history.length > 0
-          ? `Recent conversation:\n${history
-              .map((h) => `${h.role === "user" ? "User" : "Assistant"}: ${h.text}`)
+          ? `Last messages:\n${history
+              .map((h) => `${h.role === "user" ? "User" : "Companion"}: ${h.text}`)
               .join("\n")}\n\n`
           : "";
 
-      const prompt = `${recordContext}\n\n${transcript}User question:\n${message}`;
+      const prompt = `${recordContext}\n\n${transcript}User: ${message}`;
 
-      const response = await ai.models.generateContent({
-        model: "gemini-4-hydrogen",
-        contents: prompt,
-        config: {
-          systemInstruction: SYSTEM_INSTRUCTION,
-        },
-      });
+      const response = await generateWithTransientRetry(ai, prompt);
+      const finishReason = response.candidates?.[0]?.finishReason;
+      const rawReply = response.text?.trim() ?? "";
+      const replyText = ensureCompleteSentences(rawReply, finishReason);
 
-      const replyText = response.text?.trim();
       if (!replyText) {
         res.status(502).json({
-          error: "The AI model returned an empty response. Please try again.",
+          code: "EMPTY_RESPONSE",
+          error: "I couldn't form a reply just now. Please try again in a moment.",
         });
         return;
       }
 
       res.json({
         reply: replyText,
-        provider: "Google Gemini (gemini-4-hydrogen)",
+        provider: "Google Gemini (gemini-3.5-flash-lite)",
         citedRecordIds: selectedRecords.map((r) => r.id),
+        finishReason: finishReason ?? "STOP",
+        usage: response.usageMetadata ?? null,
       });
     } catch (err: unknown) {
       const status =
@@ -157,11 +215,33 @@ async function startServer() {
           ? Number((err as { status: unknown }).status)
           : 500;
       const safeStatus = status >= 400 && status < 600 ? status : 500;
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Unable to process assistant request right now.";
-      res.status(safeStatus).json({ error: msg });
+      const rawMsg = err instanceof Error ? err.message : "";
+      const isQuotaOrRate =
+        safeStatus === 429 ||
+        /quota|rate|resource_exhausted|limit/i.test(rawMsg);
+
+      if (isQuotaOrRate) {
+        res.status(429).json({
+          code: "RATE_LIMIT",
+          error:
+            "Daily AI limit reached for now. Please wait a little bit and try again—all offline tracking, reminders, and emergency warnings still work.",
+        });
+        return;
+      }
+
+      if (safeStatus === 503) {
+        res.status(503).json({
+          code: "UNAVAILABLE",
+          error:
+            "The AI companion is busy right now. Please try again in a moment—all offline tracking and emergency warnings still work.",
+        });
+        return;
+      }
+
+      res.status(safeStatus).json({
+        code: "SERVER_ERROR",
+        error: "Unable to reach the AI companion right now. All offline tools remain ready.",
+      });
     }
   });
 
