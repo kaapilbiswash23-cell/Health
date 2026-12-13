@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MediCare</string>
+    <string name="title_activity_main">MediCare</string>
+    <string name="package_name">com.medicare.healthos</string>
+    <string name="custom_url_scheme">com.medicare.healthos</string>
+</resources>

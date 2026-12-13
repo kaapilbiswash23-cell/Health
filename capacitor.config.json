@@ -1,0 +1,8 @@
+{
+  "appId": "com.medicare.healthos",
+  "appName": "MediCare",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
