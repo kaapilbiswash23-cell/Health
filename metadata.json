@@ -1,0 +1,6 @@
+{
+  "name": "MediCare — Personal Health OS",
+  "description": "Offline-first, locally encrypted personal health logbook for medicines, vitals, symptoms, medical records, doctor visits, and an optional opt-in AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
